@@ -18,3 +18,10 @@ class Equipment:
 
     def get_available(self):
         return self.__available
+
+    def lend(self):
+        if self.__available == False:
+            return False
+
+        self.__available = False
+        return True
