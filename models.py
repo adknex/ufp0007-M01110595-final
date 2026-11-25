@@ -25,3 +25,10 @@ class Equipment:
 
         self.__available = False
         return True
+
+    def return_item(self):
+        if self.__available == True:
+            return False
+
+        self.__available = True
+        return True
