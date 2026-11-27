@@ -32,3 +32,6 @@ class Equipment:
 
         self.__available = True
         return True
+    
+    def get_description(self):
+        return self.get_name()
