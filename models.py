@@ -35,3 +35,16 @@ class Equipment:
     
     def get_description(self):
         return self.get_name()
+
+
+class Laptop(Equipment):
+    def __init__(self, item_id, name, operating_system):
+        super().__init__(item_id, name)
+
+        if operating_system == "":
+            raise ValueError("Operating system cannot be empty.")
+
+        self.__operating_system = operating_system
+
+    def get_description(self):
+        return f"{self.get_name()} (Laptop, {self.__operating_system})"
