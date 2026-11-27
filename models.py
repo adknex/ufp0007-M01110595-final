@@ -48,3 +48,16 @@ class Laptop(Equipment):
 
     def get_description(self):
         return f"{self.get_name()} (Laptop, {self.__operating_system})"
+
+
+class ArduinoKit(Equipment):
+    def __init__(self, item_id, name, component_count):
+        super().__init__(item_id, name)
+
+        if component_count < 1:
+            raise ValueError("Component count must be at least 1.")
+
+        self.__component_count = component_count
+
+    def get_description(self):
+        return f"{self.get_name()} (Arduino kit, {self.__component_count} components)"
