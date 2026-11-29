@@ -8,3 +8,7 @@ def get_sample_equipment():
     equipment.append(ArduinoKit("A001", "Starter kit", 20))
 
     return equipment
+
+def show_equipment(items):
+    for item in items:
+        print(item.get_description())
