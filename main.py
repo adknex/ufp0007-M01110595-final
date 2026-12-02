@@ -57,6 +57,7 @@ def main():
         print("\nLab Equipment Loans")
         print("1. View equipment")
         print("2. Add laptop")
+        print("3. Add Arduino kit")
         print("0. Exit")
 
         choice = input("Choose an option: ")
@@ -67,11 +68,15 @@ def main():
         elif choice == "2":
             add_laptop_from_user(equipment)
 
+
+        elif choice == "3":
+            add_arduino_from_user(equipment)
+
         elif choice == "0":
             print("Goodbye")
             break
         else:
-            print("Please enter 1, 2 or 0.")
+            print("Please enter 1, 2, 3 or 0.")
 
 
 if __name__ == "__main__":
