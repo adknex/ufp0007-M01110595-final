@@ -13,6 +13,17 @@ def add_equipment(items, new_item):
     items.append(new_item)
     return True
 
+
+def add_laptop_from_user(items):
+    item_id = input("Enter laptop ID: ")
+    name = input("Enter laptop name: ")
+    operating_system = input("Enter operating system: ")
+
+    new_laptop = Laptop(item_id, name, operating_system)
+    add_equipment(items, new_laptop)
+
+    print("Laptop added.")
+
 def show_equipment(items):
     for item in items:
         print(item.get_description())
