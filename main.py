@@ -81,7 +81,7 @@ def main():
             if found is None:
                 print("No equipment found.")
             else:
-                print(found.get_description())
+                print(found.get_item_id(), "-", found.get_description())
 
         elif choice == "0":
             print("Goodbye")
