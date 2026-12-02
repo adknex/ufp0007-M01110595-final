@@ -58,6 +58,7 @@ def main():
         print("1. View equipment")
         print("2. Add laptop")
         print("3. Add Arduino kit")
+        print("4. Search equipment")
         print("0. Exit")
 
         choice = input("Choose an option: ")
@@ -72,11 +73,21 @@ def main():
         elif choice == "3":
             add_arduino_from_user(equipment)
 
+
+        elif choice == "4":
+            item_id = input("Enter item ID to search: ")
+            found = find_equipment(equipment, item_id)
+
+            if found is None:
+                print("No equipment found.")
+            else:
+                print(found.get_description())
+
         elif choice == "0":
             print("Goodbye")
             break
         else:
-            print("Please enter 1, 2, 3 or 0.")
+            print("Please enter 1, 2, 3, 4 or 0.")
 
 
 if __name__ == "__main__":
