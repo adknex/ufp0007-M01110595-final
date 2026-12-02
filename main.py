@@ -38,7 +38,7 @@ def add_arduino_from_user(items):
 
 def show_equipment(items):
     for item in items:
-        print(item.get_description())
+        print(item.get_item_id(), "-", item.get_description())
 
 def find_equipment(items, item_id):
     for item in items:
