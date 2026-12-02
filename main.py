@@ -44,17 +44,22 @@ def main():
     while True:
         print("\nLab Equipment Loans")
         print("1. View equipment")
+        print("2. Add laptop")
         print("0. Exit")
 
         choice = input("Choose an option: ")
 
         if choice == "1":
             show_equipment(equipment)
+
+        elif choice == "2":
+            add_laptop_from_user(equipment)
+
         elif choice == "0":
             print("Goodbye")
             break
         else:
-            print("Please enter 1 or 0.")
+            print("Please enter 1, 2 or 0.")
 
 
 if __name__ == "__main__":
