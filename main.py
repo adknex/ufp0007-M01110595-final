@@ -24,6 +24,18 @@ def add_laptop_from_user(items):
 
     print("Laptop added.")
 
+
+
+def add_arduino_from_user(items):
+    item_id = input("Enter Arduino kit ID: ")
+    name = input("Enter kit name: ")
+    component_count = int(input("Enter number of components: "))
+
+    new_kit = ArduinoKit(item_id, name, component_count)
+    add_equipment(items, new_kit)
+
+    print("Arduino kit added.")
+
 def show_equipment(items):
     for item in items:
         print(item.get_description())
