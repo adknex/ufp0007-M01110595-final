@@ -19,3 +19,28 @@ def find_equipment(items, item_id):
             return item
 
     return None
+
+
+
+
+def main():
+    equipment = get_sample_equipment()
+
+    while True:
+        print("\nLab Equipment Loans")
+        print("1. View equipment")
+        print("0. Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            show_equipment(equipment)
+        elif choice == "0":
+            print("Goodbye")
+            break
+        else:
+            print("Please enter 1 or 0.")
+
+
+if __name__ == "__main__":
+    main()
