@@ -9,6 +9,10 @@ def get_sample_equipment():
 
     return equipment
 
+def add_equipment(items, new_item):
+    items.append(new_item)
+    return True
+
 def show_equipment(items):
     for item in items:
         print(item.get_description())
