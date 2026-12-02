@@ -59,6 +59,7 @@ def main():
         print("2. Add laptop")
         print("3. Add Arduino kit")
         print("4. Search equipment")
+        print("5. Lend equipment")
         print("0. Exit")
 
         choice = input("Choose an option: ")
@@ -83,11 +84,23 @@ def main():
             else:
                 print(found.get_item_id(), "-", found.get_description())
 
+
+        elif choice == "5":
+            item_id = input("Enter item ID to lend: ")
+            found = find_equipment(equipment, item_id)
+
+            if found is None:
+                print("No equipment found.")
+            elif found.lend():
+                print("Equipment lent.")
+            else:
+                print("That item is already on loan.")
+
         elif choice == "0":
             print("Goodbye")
             break
         else:
-            print("Please enter 1, 2, 3, 4 or 0.")
+            print("Please enter 1, 2, 3, 4, 5 or 0.")
 
 
 if __name__ == "__main__":
