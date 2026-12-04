@@ -1,4 +1,8 @@
+
+import csv
 from models import ArduinoKit, Laptop
+
+
 
 
 def get_sample_equipment():
@@ -8,6 +12,28 @@ def get_sample_equipment():
     equipment.append(ArduinoKit("A001", "Starter kit", 20))
 
     return equipment
+
+
+def save_equipment(items):
+    with open("loans.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["type", "item_id", "name", "details", "available"])
+
+        for item in items:
+            if isinstance(item, Laptop):
+                item_type = "Laptop"
+                details = item.get_operating_system()
+            else:
+                item_type = "ArduinoKit"
+                details = item.get_component_count()
+
+            writer.writerow([
+                item_type,
+                item.get_item_id(),
+                item.get_name(),
+                details,
+                item.get_available()
+            ])
 
 def add_equipment(items, new_item):
     items.append(new_item)

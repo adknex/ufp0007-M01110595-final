@@ -1,0 +1,3 @@
+type,item_id,name,details,available
+Laptop,L001,Study laptop,Windows,True
+ArduinoKit,A001,Starter kit,20,True
