@@ -107,7 +107,10 @@ def find_equipment(items, item_id):
 
 
 def main():
-    equipment = get_sample_equipment()
+    equipment = load_equipment()
+
+    if len(equipment) == 0:
+     equipment = get_sample_equipment()
 
     while True:
         print("\nLab Equipment Loans")
@@ -166,6 +169,8 @@ def main():
                 print("That item is already available.")
 
         elif choice == "0":
+            save_equipment(equipment)
+            print("Equipment saved.")
             print("Goodbye")
             break
         else:
