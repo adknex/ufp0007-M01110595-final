@@ -85,7 +85,15 @@ def add_laptop_from_user(items):
 def add_arduino_from_user(items):
     item_id = input("Enter Arduino kit ID: ")
     name = input("Enter kit name: ")
-    component_count = int(input("Enter number of components: "))
+    try:
+        component_count = int(input("Enter number of components: "))
+    except ValueError:
+        print("Please enter a whole number.")
+        return
+
+    if component_count < 1:
+        print("Component count must be at least 1.")
+        return
 
     new_kit = ArduinoKit(item_id, name, component_count)
     add_equipment(items, new_kit)
