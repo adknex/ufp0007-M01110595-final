@@ -49,6 +49,9 @@ class Laptop(Equipment):
     def get_description(self):
         return f"{self.get_name()} (Laptop, {self.__operating_system})"
 
+    def get_operating_system(self):
+        return self.__operating_system
+
 
 class ArduinoKit(Equipment):
     def __init__(self, item_id, name, component_count):
@@ -61,3 +64,6 @@ class ArduinoKit(Equipment):
 
     def get_description(self):
         return f"{self.get_name()} (Arduino kit, {self.__component_count} components)"
+
+    def get_component_count(self):
+        return self.__component_count
