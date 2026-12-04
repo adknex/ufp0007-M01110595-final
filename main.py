@@ -94,7 +94,12 @@ def add_arduino_from_user(items):
 
 def show_equipment(items):
     for item in items:
-        print(item.get_item_id(), "-", item.get_description())
+        if item.get_available():
+            status = "Available"
+        else:
+            status = "On loan"
+
+        print(item.get_item_id(), "-", item.get_description(), "-", status)
 
 def find_equipment(items, item_id):
     for item in items:
