@@ -35,6 +35,36 @@ def save_equipment(items):
                 item.get_available()
             ])
 
+def load_equipment():
+    equipment = []
+
+    try:
+        with open("loans.csv", "r", newline="") as file:
+            reader = csv.reader(file)
+            next(reader)
+
+            for row in reader:
+                item_type = row[0]
+                item_id = row[1]
+                name = row[2]
+                details = row[3]
+                available = row[4]
+
+                if item_type == "Laptop":
+                    item = Laptop(item_id, name, details)
+                else:
+                    item = ArduinoKit(item_id, name, int(details))
+
+                if available == "False":
+                    item.lend()
+
+                equipment.append(item)
+
+    except FileNotFoundError:
+        return []
+
+    return equipment
+
 def add_equipment(items, new_item):
     items.append(new_item)
     return True
