@@ -71,20 +71,28 @@ def add_equipment(items, new_item):
 
 
 def add_laptop_from_user(items):
-    item_id = input("Enter laptop ID: ")
-    name = input("Enter laptop name: ")
-    operating_system = input("Enter operating system: ")
+    item_id = input("Enter laptop ID: ").strip()
+    name = input("Enter laptop name: ").strip()
+    operating_system = input("Enter operating system: ").strip()
+
+    if item_id == "" or name == "" or operating_system == "":
+        print("Please fill in all fields.")
+        return
 
     new_laptop = Laptop(item_id, name, operating_system)
     add_equipment(items, new_laptop)
-
     print("Laptop added.")
 
 
 
 def add_arduino_from_user(items):
-    item_id = input("Enter Arduino kit ID: ")
-    name = input("Enter kit name: ")
+    item_id = input("Enter Arduino kit ID: ").strip()
+    name = input("Enter kit name: ").strip()
+
+    if item_id == "" or name == "":
+        print("Please fill in all fields.")
+        return
+
     try:
         component_count = int(input("Enter number of components: "))
     except ValueError:
@@ -97,7 +105,6 @@ def add_arduino_from_user(items):
 
     new_kit = ArduinoKit(item_id, name, component_count)
     add_equipment(items, new_kit)
-
     print("Arduino kit added.")
 
 def show_equipment(items):
